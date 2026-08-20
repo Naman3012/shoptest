@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Secure demo checkout — prints start within 48 hours. Free shipping over $50 CAD." />
+<meta name="theme-color" content="#ffd21f" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='14' height='14' fill='%23ffd21f' stroke='%2314130f' stroke-width='3'/><rect x='16' y='16' width='14' height='14' fill='%23ff2ea6' stroke='%2314130f' stroke-width='3'/></svg>" />
+<meta property="og:title" content="LAYERNORTH® — checkout" />
+<meta property="og:description" content="Secure demo checkout — prints start within 48 hours. Free shipping over $50 CAD." />
+<meta property="og:type" content="website" />
+<title>LAYERNORTH® — checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f5ef;
+    --panel: #ffffff;
+    --ink: #14130f;
+    --muted: #6f6a5c;
+    --yellow: #ffd21f;
+    --pink: #ff2ea6;
+    --cyan: #31e1ff;
+    --yellow-ink: #b98a00;
+    --pink-ink: #e0208a;
+    --cyan-ink: #0aa0c9;
+    --border: 3px solid var(--ink);
+    --display: "Archivo Black", "Arial Black", sans-serif;
+    --mono: "IBM Plex Mono", "Consolas", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--mono); overflow-x: clip; }
+  ::selection { background: var(--yellow); color: #14130f; }
+  :focus-visible { outline: 3px solid var(--cyan-ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  }
+
+  [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--d,0s); }
+  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- announcement ---------- */
+  .ann { background: var(--yellow); color: #14130f; font-family: var(--display); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding: 11px 16px; }
+  .ann-inner { display: inline-flex; align-items: baseline; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .ann-text { transition: opacity .3s ease; }
+  .ann-text.is-fading { opacity: 0; }
+  .ann a { color: var(--pink-ink); text-decoration: none; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+
+  /* ---------- header ---------- */
+  header { position: sticky; top: 0; z-index: 900; background: var(--bg); border-bottom: var(--border); }
+  .header-in { display: flex; align-items: center; gap: 22px; padding: 14px 26px; max-width: 1400px; margin: 0 auto; }
+  .logo { font-family: var(--display); font-size: 1.35rem; text-transform: uppercase; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 10px; margin-right: 6px; }
+  .logo .sq { width: 18px; height: 18px; background: var(--yellow); display: inline-block; }
+  .logo .sq2 { background: var(--pink); }
+  .nav-links { display: flex; gap: 24px; list-style: none; margin-right: auto; }
+  .nav-links a { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--yellow-ink); border-color: var(--yellow); }
+  .nav-links a.on { color: var(--ink); border-color: var(--pink); }
+  .header-search { position: relative; flex: 0 1 230px; }
+  .header-search input { width: 100%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: .72rem; padding: 11px 36px 11px 14px; outline: none; transition: border-color .2s; }
+  .header-search input:focus { border-color: var(--cyan-ink); }
+  .header-search .mag { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: .68rem; color: var(--muted); pointer-events: none; }
+  .cart-btn { position: relative; border: none; background: var(--yellow); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; padding: 13px 20px; cursor: pointer; box-shadow: 4px 4px 0 var(--pink); transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+  .cart-btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--pink); }
+  .cart-count { position: absolute; top: -10px; right: -10px; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); color: var(--ink); font-size: .68rem; display: grid; place-items: center; font-weight: 600; transform: scale(0); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .cart-count.show { transform: scale(1); }
+  .cart-count.bump { animation: bump .4s; }
+  @keyframes bump { 40% { transform: scale(1.4); } }
+  .burger { display: none; border: 2px solid var(--ink); background: transparent; width: 42px; height: 42px; font-family: var(--display); font-size: 1rem; cursor: pointer; color: var(--ink); }
+  .search-mobile { display: none; border: 2px solid var(--ink); background: var(--panel); width: 42px; height: 42px; font-size: 1rem; color: var(--ink); cursor: pointer; }
+  .mobile-search { display: none; max-width: 1400px; margin: 0 auto; }
+  .mobile-search.open { display: block; padding: 0 26px 16px; }
+  .mobile-search input { width: 100%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: .72rem; padding: 12px 14px; outline: none; transition: border-color .2s; }
+  .mobile-search input:focus { border-color: var(--cyan-ink); }
+  @media (max-width: 1000px) { .search-mobile { display: block; } }
+  @media (max-width: 1000px) { .header-search { display: none; } }
+  @media (max-width: 800px) {
+    .burger { display: block; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: var(--border); flex-direction: column; gap: 0; padding: 8px 26px 18px; margin: 0; }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 11px 0; border-bottom: 1px dashed rgba(20,19,15,.2); }
+    .header-in { flex-wrap: wrap; }
+  }
+
+  /* ---------- marquee ---------- */
+  .strips { overflow: hidden; border-bottom: var(--border); background: var(--bg); }
+  .strip-track { display: inline-flex; white-space: nowrap; animation: scrollX 22s linear infinite; }
+  .strip-track span { font-family: var(--display); font-size: 1rem; text-transform: uppercase; padding: 11px 0; padding-right: 30px; letter-spacing: .06em; }
+  .strip-track .a { color: var(--yellow-ink); } .strip-track .b { color: var(--pink-ink); } .strip-track .c { color: var(--cyan-ink); }
+  @keyframes scrollX { to { transform: translateX(-50%); } }
+
+  /* ---------- checkout ---------- */
+  .page { max-width: 1180px; margin: 0 auto; padding: 60px 26px 100px; }
+  .co-title { font-family: var(--display); font-size: clamp(2.2rem, 6vw, 4.4rem); text-transform: uppercase; line-height: .95; margin-bottom: 8px; }
+  .co-title .pink { color: var(--pink-ink); }
+  .co-sub { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 50px; }
+  .co-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: start; }
+
+  .co-block { border: var(--border); background: var(--panel); margin-bottom: 26px; }
+  .co-block h3 { font-family: var(--display); font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; padding: 16px 22px; border-bottom: var(--border); background: var(--bg); display: flex; justify-content: space-between; align-items: center; }
+  .co-block h3 span { font-family: var(--mono); font-size: .6rem; color: var(--yellow-ink); letter-spacing: .2em; }
+  .co-body { padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .co-body .full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--mono); font-size: .78rem; padding: 12px 14px; outline: none; transition: border-color .2s; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cyan-ink); }
+  .field input.err, .field select.err { border-color: var(--pink); background: #fff0f8; }
+
+  .deliv { display: flex; flex-direction: column; gap: 12px; }
+  .deliv label { display: flex; gap: 14px; align-items: center; border: 2px solid var(--ink); padding: 14px 16px; cursor: pointer; transition: background .2s; font-size: .72rem; }
+  .deliv label:hover { background: var(--bg); }
+  .deliv label.on { background: var(--yellow); }
+  .deliv input { accent-color: var(--pink); }
+  .deliv b { display: block; font-family: var(--display); font-size: .86rem; text-transform: uppercase; }
+  .deliv small { color: var(--muted); letter-spacing: .06em; }
+
+  .pay-note { font-size: .6rem; letter-spacing: .1em; color: var(--muted); grid-column: 1 / -1; margin-top: 4px; line-height: 1.8; }
+
+  /* ---------- summary ---------- */
+  .sum { position: sticky; top: 110px; border: var(--border); background: var(--panel); }
+  .sum h3 { font-family: var(--display); font-size: 1rem; text-transform: uppercase; padding: 16px 22px; border-bottom: var(--border); background: var(--bg); }
+  .sum-items { max-height: 320px; overflow-y: auto; padding: 6px 22px; }
+  .s-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 2px dashed rgba(20,19,15,.15); align-items: center; }
+  .s-thumb { width: 52px; height: 52px; border: 2px solid var(--ink); flex-shrink: 0; overflow: hidden; }
+  .s-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .s-info { flex: 1; min-width: 0; }
+  .s-name { font-family: var(--display); font-size: .72rem; text-transform: uppercase; line-height: 1.3; }
+  .s-meta { font-size: .52rem; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  .s-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .s-qty button { width: 22px; height: 22px; border: 2px solid var(--ink); background: transparent; cursor: pointer; font-family: var(--mono); line-height: 1; transition: background .2s; }
+  .s-qty button:hover { background: var(--cyan); }
+  .s-qty span { font-size: .74rem; min-width: 16px; text-align: center; }
+  .s-price { font-family: var(--display); font-size: .88rem; }
+  .s-rm { border: none; background: none; font-family: var(--mono); font-size: .5rem; letter-spacing: .1em; text-transform: uppercase; color: var(--pink-ink); cursor: pointer; text-decoration: underline; }
+  .sum-lines { border-top: 3px solid var(--ink); padding: 18px 22px; }
+  .sum-row { display: flex; justify-content: space-between; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 5px 0; }
+  .sum-row.free b { color: var(--cyan-ink); }
+  .sum-row.total { border-top: 3px solid var(--ink); margin-top: 10px; padding-top: 14px; color: var(--ink); font-size: .72rem; }
+  .sum-row.total b { font-family: var(--display); font-size: 1.5rem; }
+  .place-btn { width: 100%; border: 3px solid var(--ink); background: var(--yellow); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; padding: 18px; cursor: pointer; transition: background .2s; }
+  .place-btn:hover { background: var(--pink); color: #ffffff; }
+  .sum-note { margin-top: 12px; font-size: .52rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; line-height: 1.8; }
+
+  /* ---------- drawer / overlay / toast ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(20, 19, 15, 0.45); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 94vw); background: var(--panel); border-left: 3px solid var(--ink); z-index: 1100; transform: translateX(105%); transition: transform .45s cubic-bezier(.16,1,.3,1); display: flex; flex-direction: column; }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 3px solid var(--ink); }
+  .drawer-title { font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: .04em; }
+  .drawer-title span { color: var(--yellow-ink); }
+  .drawer-close { border: 3px solid var(--ink); background: transparent; color: var(--ink); width: 36px; height: 36px; font-size: 1rem; cursor: pointer; transition: background .2s, color .2s; }
+  .drawer-close:hover { background: var(--pink); border-color: var(--pink); color: #ffffff; }
+  .drawer-items { flex: 1; overflow-y: auto; padding: 8px 22px; }
+  .d-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 2px dashed rgba(20, 19, 15, 0.15); }
+  .d-thumb { width: 62px; height: 62px; border: 2px solid var(--ink); background: var(--bg); display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+  .d-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .d-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .d-name { font-family: var(--display); font-size: .88rem; text-transform: uppercase; letter-spacing: .03em; }
+  .d-meta { font-size: .56rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .d-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .d-qty { display: flex; align-items: center; gap: 10px; }
+  .d-qty button { width: 25px; height: 25px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; font-family: var(--mono); font-size: .8rem; line-height: 1; transition: background .2s; }
+  .d-qty button:hover { background: var(--cyan); color: #14130f; border-color: var(--cyan); }
+  .d-qty span { font-size: .8rem; min-width: 18px; text-align: center; }
+  .d-price { font-family: var(--display); font-size: 1rem; }
+  .d-remove { border: none; background: none; font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-ink); cursor: pointer; text-decoration: underline; align-self: flex-start; }
+  .drawer-empty { padding: 60px 20px; text-align: center; color: var(--muted); font-size: .76rem; line-height: 2; }
+  .drawer-empty .big { font-family: var(--display); font-size: 1.3rem; color: var(--ink); text-transform: uppercase; }
+  .drawer-foot { border-top: 3px solid var(--ink); padding: 20px 22px; }
+  .subtotal { display: flex; justify-content: space-between; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  .subtotal b { font-family: var(--display); font-size: 1.25rem; letter-spacing: .02em; }
+  .checkout-btn { width: 100%; background: var(--yellow); border: 3px solid var(--ink); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; padding: 16px; cursor: pointer; transition: background .2s; text-align: center; text-decoration: none; display: block; }
+  .checkout-btn:hover { background: var(--pink); color: #ffffff; }
+  .ship-note { margin-top: 10px; font-size: .54rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .toast { position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto 24px; width: fit-content; max-width: calc(100vw - 32px); text-align: center; background: var(--yellow); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; padding: 14px 24px; z-index: 2000; transition: transform .5s cubic-bezier(.34,1.56,.64,1); box-shadow: 5px 5px 0 var(--pink); }
+  .toast:not(.show) { transform: translateY(200%); }
+  .toast.show { transform: translateY(0); }
+
+  /* ---------- empty / success ---------- */
+  .panel { border: var(--border); background: var(--panel); padding: 80px 40px; text-align: center; }
+  .panel h2 { font-family: var(--display); font-size: clamp(2rem, 6vw, 4rem); text-transform: uppercase; line-height: 1; margin-bottom: 22px; }
+  .panel h2 .yell { color: var(--yellow-ink); }
+  .panel h2 .pink { color: var(--pink-ink); }
+  .panel p { color: var(--muted); font-size: .76rem; line-height: 2; margin-bottom: 34px; }
+  .panel p b { color: var(--ink); }
+  .ordernum { display: inline-block; border: 3px solid var(--ink); background: var(--yellow); font-family: var(--display); font-size: 1.3rem; letter-spacing: .08em; padding: 14px 26px; margin-bottom: 26px; transform: rotate(-1deg); }
+
+  /* ---------- footer ---------- */
+  footer { padding: 54px 26px 26px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 30px; max-width: 1400px; margin: 0 auto 40px; }
+  .footer-brand .logo { margin-bottom: 16px; font-size: 1.2rem; }
+  .footer-brand p { font-size: .66rem; line-height: 2; color: var(--muted); max-width: 260px; }
+  .footer-col h4 { font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: var(--yellow-ink); margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col a, .footer-col span { display: block; font-size: .7rem; color: var(--muted); text-decoration: none; padding: 3px 0; transition: color .2s, padding-left .2s; }
+  .footer-col a:hover { color: var(--pink-ink); padding-left: 8px; }
+  .pay-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .pay { border: 2px solid var(--ink); padding: 6px 10px; font-size: .54rem; letter-spacing: .14em; color: var(--ink); background: var(--panel); font-weight: 600; }
+  .socials { display: flex; gap: 10px; margin-top: 18px; }
+  .socials a { border: 2px solid var(--ink); padding: 8px 12px; font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; background: var(--panel); }
+  .socials a:hover { background: var(--pink); color: #ffffff; }
+  /* ---------- footer band & watermark ---------- */
+  .foot-strips { overflow: hidden; background: var(--ink); border-top: var(--border); border-bottom: var(--border); }
+  .foot-strips .strip-track span { color: var(--yellow); font-size: .8rem; padding: 12px 0; padding-right: 28px; letter-spacing: .08em; }
+  .foot-strips .strip-track .b { color: var(--pink); }
+  .foot-strips .strip-track .c { color: var(--cyan); }
+  .footer-big { font-family: var(--display); font-size: clamp(2rem, 9vw, 8.5rem); text-transform: uppercase; text-align: center; line-height: .85; letter-spacing: .02em; color: var(--yellow-ink); text-shadow: 6px 6px 0 var(--pink); user-select: none; white-space: nowrap; margin: 36px 0 44px; }
+  .brand-stamp { display: inline-block; background: var(--yellow); border: 2px solid var(--ink); color: #14130f; font-family: var(--display); font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; padding: 7px 11px; transform: rotate(-2deg); margin-top: 16px; box-shadow: 3px 3px 0 var(--pink); }
+  .footer-bottom { max-width: 1400px; margin: 30px auto 0; padding-top: 18px; border-top: 3px solid var(--ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .footer-bottom a { color: var(--muted); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--pink-ink); }
+  @media (max-width: 1100px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+  @media (max-width: 900px) { .co-grid { grid-template-columns: 1fr; } .sum { position: static; } }
+  @media (max-width: 560px) { .co-body { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="ann" role="region" aria-label="Announcements">
+  <div class="ann-inner">
+    <span class="ann-text" id="annText" aria-live="polite">FREE SHIPPING OVER $50 CAD ✦ PRINTED IN 48H</span>
+    <a href="shop.html">SHOP NOW →</a>
+  </div>
+</div>
+
+<header>
+  <div class="header-in">
+    <button class="burger" id="burger" aria-label="Menu">≡</button>
+    <a class="logo" href="index4-light.html"><span class="sq"></span><span class="sq sq2"></span> LAYERNORTH</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index4-light.html#best">Best sellers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">Support</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="header-search">
+      <input type="search" id="searchInput" placeholder="Search products…" />
+      <span class="mag">⌕</span>
+    </div>
+    <button class="search-mobile" id="searchMobile" aria-label="Search">⌕</button>
+    <button class="cart-btn" id="cartBtn">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+  <div class="mobile-search" id="mobileSearchRow">
+    <input type="search" id="mobileSearchInput" placeholder="Search products…" />
+  </div>
+</header>
+
+<div class="strips" aria-hidden="true">
+  <div class="strip-track">
+    <span class="a">PRINTED NOT BORING ✦</span><span class="b">48H TURNAROUND ✦</span><span class="c">ZERO WASTE ✦</span>
+    <span class="a">PRINTED NOT BORING ✦</span><span class="b">48H TURNAROUND ✦</span><span class="c">ZERO WASTE ✦</span>
+  </div>
+</div>
+
+<section class="page">
+  <h1 class="co-title" data-reveal>Check<span class="pink">out</span></h1>
+  <p class="co-sub" data-reveal style="--d:.1s">Two minutes · one cool box on your doorstep</p>
+
+  <div id="coMain">
+    <div class="co-grid" data-reveal style="--d:.15s">
+      <div>
+        <div class="co-block">
+          <h3>Contact <span>01 / 03</span></h3>
+          <div class="co-body">
+            <div class="field full"><label>Email</label><input id="fEmail" type="email" placeholder="you@email.com" /></div>
+            <div class="field full"><label>Full name</label><input id="fName" placeholder="Ada Printlov" /></div>
+          </div>
+        </div>
+        <div class="co-block">
+          <h3>Shipping <span>02 / 03</span></h3>
+          <div class="co-body">
+            <div class="field full"><label>Street address</label><input id="fAddr" placeholder="12 Kurfürstenstr." /></div>
+            <div class="field"><label>City</label><input id="fCity" placeholder="Berlin" /></div>
+            <div class="field">
+              <label>Province</label>
+              <select id="fProv">
+                <option value="">Choose…</option>
+                <option>AB</option><option>BC</option><option>MB</option><option>NB</option>
+                <option>NL</option><option>NS</option><option>NT</option><option>NU</option>
+                <option>ON</option><option>PE</option><option>QC</option><option>SK</option><option>YT</option>
+              </select>
+            </div>
+            <div class="field"><label>Postal code</label><input id="fZip" placeholder="A1A 1A1" maxlength="7" /></div>
+            <div class="field full"><label>Phone (optional)</label><input id="fPhone" placeholder="+1 …" /></div>
+          </div>
+        </div>
+        <div class="co-block">
+          <h3>Delivery <span>03 / 03</span></h3>
+          <div class="co-body">
+            <div class="field full deliv">
+              <label class="on"><input type="radio" name="deliv" value="std" checked />
+                <span><b>Standard</b><small>5–7 days · free over $50, otherwise $8</small></span></label>
+              <label><input type="radio" name="deliv" value="exp" />
+                <span><b>Express</b><small>2–3 days · flat $18</small></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="co-block">
+          <h3>Payment <span>demo</span></h3>
+          <div class="co-body">
+            <div class="field full"><label>Card number</label><input id="fCard" placeholder="4242 4242 4242 4242" maxlength="19" inputmode="numeric" /></div>
+            <div class="field"><label>Expiry</label><input id="fExp" placeholder="MM/YY" maxlength="5" /></div>
+            <div class="field"><label>CVC</label><input id="fCvc" placeholder="123" maxlength="4" inputmode="numeric" /></div>
+            <p class="pay-note">Demo store — nothing is charged, no card leaves your browser. Your data stays local.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sum">
+        <h3>Your order</h3>
+        <div class="sum-items" id="sumItems"></div>
+        <div class="sum-lines">
+          <div class="sum-row"><span>Subtotal</span><b id="lSub">$0.00</b></div>
+          <div class="sum-row" id="lShipRow"><span>Shipping</span><b id="lShip">—</b></div>
+          <div class="sum-row"><span>HST (13%)</span><b id="lTax">$0.00</b></div>
+          <div class="sum-row total"><span>Total</span><b id="lTotal">$0.00</b></div>
+          <button class="place-btn" id="placeBtn">PLACE ORDER →</button>
+          <p class="sum-note">Printed in 48h · shipped from Berlin<br/>Free shipping over $50 CAD</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="coEmpty" style="display:none">
+    <div class="panel">
+      <h2>Nothing to <span class="yell">check out</span></h2>
+      <p>Your cart is empty. That is a tragedy we can fix<br/>in roughly one click.</p>
+      <a class="btn btn-fill" href="index4-light.html" style="font-family:var(--mono);font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:15px 24px;text-decoration:none;background:var(--pink);color:#fff;box-shadow:5px 5px 0 var(--yellow)">GO SHOPPING →</a>
+    </div>
+  </div>
+
+  <div id="coDone" style="display:none">
+    <div class="panel">
+      <div class="ordernum" id="orderNum">ORDER #LN-0000</div>
+      <h2>Locked <span class="pink">in</span></h2>
+      <p>Your prints start <b>right now</b>. Confirmation sent to your inbox.<br/>Standard shipping arrives in 5–7 days — express in 2–3.<br/><small style="color:var(--muted)">Demo order — nothing was charged.</small></p>
+      <a class="btn btn-line" href="index4-light.html" style="font-family:var(--mono);font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:15px 24px;text-decoration:none;border:3px solid var(--ink);color:var(--ink)">BACK TO THE SHOP</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-strips" aria-hidden="true">
+    <div class="strip-track">
+      <span class="a">ONE OF ONE ✦</span><span class="b">PRINTED ON DEMAND ✦</span><span class="c">RECYCLED FILAMENT ✦</span><span class="a">1 YEAR WARRANTY ✦</span>
+      <span class="a">ONE OF ONE ✦</span><span class="b">PRINTED ON DEMAND ✦</span><span class="c">RECYCLED FILAMENT ✦</span><span class="a">1 YEAR WARRANTY ✦</span>
+    </div>
+  </div>
+  <div class="footer-big" aria-hidden="true">LAYERNORTH®</div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index4-light.html"><span class="sq"></span><span class="sq sq2"></span> LAYERNORTH</a>
+      <p>One-of-one 3D printed objects from Berlin. Made after you order, from recycled filament, shipped worldwide.</p>
+      <span class="brand-stamp">EST. 2021 · BERLIN</span>
+      <div class="pay-row">
+        <span class="pay">VISA</span><span class="pay">MC</span><span class="pay">AMEX</span><span class="pay">PAYPAL</span><span class="pay">SHOP PAY</span>
+      </div>
+      <div class="socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">All prints</a></li>
+        <li><a href="index4-light.html#best">Best sellers</a></li>
+        <li><a href="index4-light.html#cats">Categories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Lab</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#manifesto">Manifesto</a></li>
+        <li><a href="index4-light.html#specs">Print specs</a></li>
+        <li><a href="index4-light.html#why">Why us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="faq.html#q2">Shipping & returns</a></li>
+        <li><a href="faq.html#q10">Recycling program</a></li>
+        <li><a href="contact.html">Track an order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:yo@layernorth.obj">yo@layernorth.obj</a></li>
+        <li><a href="tel:+4930111222">+49 30 111 222</a></li>
+        <li><span>Kreuzberg, Berlin</span></li>
+        <li><span>Mon–Sat · 10–18 CET</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LAYERNORTH · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a></span>
+    <span>FDM · 0.16mm · NO BULLSHIT</span>
+    <span><a href="#">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 class="drawer-title">CART <span>(<span id="drawerCount">0</span>)</span></h3>
+    <button class="drawer-close" id="closeCart">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+    <a class="checkout-btn" href="checkout.html">CHECKOUT →</a>
+    <p class="ship-note">Free shipping over $50 CAD · printed in 48h</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+  /* ---------- cart v2 ---------- */
+  function loadCart(){
+    try{
+      const raw=JSON.parse(localStorage.getItem('pw_cart2l'));
+      if(!raw) return [];
+      const norm=i=>({...i,qty:Math.max(1,Math.floor(+i.qty)||1)});
+      if(Array.isArray(raw)) return raw.filter(i=>i&&Number.isFinite(+i.qty)&&+i.qty>0).map(norm);
+      return Object.entries(raw).map(([id,q])=>({id:+id,qty:q})).filter(i=>Number.isFinite(+i.qty)&&+i.qty>0).map(norm);
+    }catch{ return []; }
+  }
+  function saveCart(){ localStorage.setItem('pw_cart2l', JSON.stringify(state.cart)); }
+  const state={cart:loadCart().filter(i=>typeof i.id==='number'&&PRODUCTS.some(p=>p.id===i.id))};
+  const findP=id=>PRODUCTS.find(p=>p.id===id);
+  const iName=i=>typeof i.id==='number'?((findP(i.id)||{}).name||'Item'):i.name;
+  const iImg=i=>typeof i.id==='number'?((findP(i.id)||{}).img||''):i.img;
+  const iPrice=i=>typeof i.id==='number'?((findP(i.id)||{}).price||0):(i.price||0);
+  const iCode=i=>typeof i.id==='number'?((findP(i.id)||{}).code||''):(i.code||'');
+  const iOpts=i=>i.opts||'';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const subtotal=()=>state.cart.reduce((s,i)=>s+iPrice(i)*i.qty,0);
+  const count=()=>state.cart.reduce((a,i)=>a+i.qty,0);
+
+  const cartBtn=document.getElementById('cartBtn'), cartCount=document.getElementById('cartCount'),
+        drawer=document.getElementById('drawer'), overlay=document.getElementById('overlay'),
+        drawerItems=document.getElementById('drawerItems'), drawerCount=document.getElementById('drawerCount'),
+        toast=document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),2200); }
+  function bump(){ cartCount.classList.remove('bump'); void cartCount.offsetWidth; cartCount.classList.add('bump'); }
+  function updateUI(){
+    cartCount.textContent=count(); cartCount.classList.toggle('show',count()>0);
+    drawerCount.textContent=count(); saveCart(); renderDrawer();
+  }
+  function renderDrawer(){
+    if(!state.cart.length){ drawerItems.innerHTML='<div class="drawer-empty"><p class="big">EMPTY</p><p>Nothing in here yet.</p></div>'; return; }
+    drawerItems.innerHTML=state.cart.map((i,idx)=>`
+      <div class="d-item">
+        <div class="d-thumb"><img src="${iImg(i)}" alt=""></div>
+        <div class="d-info">
+          <span class="d-name">${esc(iName(i))}</span><span class="d-meta">${esc(iCode(i))}${iOpts(i)?' · '+esc(iOpts(i)):''}</span>
+          <div class="d-bottom">
+            <div class="d-qty"><button data-dec="${idx}">−</button><span>${i.qty}</span><button data-inc="${idx}">+</button></div>
+            <span class="d-price">$${(iPrice(i)*i.qty).toFixed(2)}</span>
+          </div>
+          <button class="d-remove" data-remove="${idx}">Remove</button>
+        </div></div>`).join('');
+  }
+  drawerItems.addEventListener('click',e=>{
+    const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]'), rm=e.target.closest('[data-remove]');
+    if(inc){ state.cart[+inc.dataset.inc].qty++; updateUI(); renderSum(); }
+    else if(dec){ const k=+dec.dataset.dec; state.cart[k].qty--; if(state.cart[k].qty<=0) state.cart.splice(k,1); updateUI(); renderSum(); }
+    else if(rm){ state.cart.splice(+rm.dataset.remove,1); updateUI(); renderSum(); }
+    if(!state.cart.length) location.reload();
+  });
+  cartBtn.addEventListener('click',()=>{ drawer.classList.add('open'); overlay.classList.add('open'); });
+  document.getElementById('closeCart').addEventListener('click',()=>{ drawer.classList.remove('open'); overlay.classList.remove('open'); });
+  overlay.addEventListener('click',()=>{ drawer.classList.remove('open'); overlay.classList.remove('open'); });
+
+  /* ---------- header search ---------- */
+  document.getElementById('searchInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter' && e.target.value.trim()){
+      location.href='shop.html?q='+encodeURIComponent(e.target.value.trim());
+    }
+  });
+  document.getElementById('searchMobile').addEventListener('click',()=>{
+    const row=document.getElementById('mobileSearchRow');
+    const open=row.classList.toggle('open');
+    if(open) document.getElementById('mobileSearchInput').focus();
+  });
+  document.getElementById('mobileSearchInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter' && e.target.value.trim()){
+      location.href='shop.html?q='+encodeURIComponent(e.target.value.trim());
+    }
+  });
+
+  /* ---------- mobile nav ---------- */
+  const navLinks=document.getElementById('navLinks');
+  document.getElementById('burger').addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  /* ---------- checkout logic ---------- */
+  const FREE_MIN=50, STD=8, EXP=18, TAX=0.13;
+  let deliv='std';
+
+  const sumItems=document.getElementById('sumItems'),
+        lSub=document.getElementById('lSub'), lShip=document.getElementById('lShip'),
+        lShipRow=document.getElementById('lShipRow'),
+        lTax=document.getElementById('lTax'), lTotal=document.getElementById('lTotal');
+
+  function renderSum(){
+    const s=subtotal();
+    const ship=deliv==='exp'?EXP:(s>=FREE_MIN?0:STD);
+    const tax=s*TAX;
+    lSub.textContent='$'+s.toFixed(2);
+    lShip.textContent=deliv==='exp'?'$18.00':(ship?'$8.00':'FREE');
+    lShipRow.classList.toggle('free',ship===0);
+    lTax.textContent='$'+tax.toFixed(2);
+    lTotal.textContent='$'+(s+ship+tax).toFixed(2);
+    sumItems.innerHTML=state.cart.map((i,idx)=>`
+      <div class="s-item">
+        <div class="s-thumb"><img src="${iImg(i)}" alt=""></div>
+        <div class="s-info">
+          <div class="s-name">${esc(iName(i))}</div>
+          <div class="s-meta">${esc(iCode(i))}${iOpts(i)?' · '+esc(iOpts(i)):''}</div>
+          <div class="s-qty"><button data-sdec="${idx}">−</button><span>${i.qty}</span><button data-sinc="${idx}">+</button></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="s-price">$${(iPrice(i)*i.qty).toFixed(2)}</span>
+          <button class="s-rm" data-srm="${idx}">remove</button>
+        </div>
+      </div>`).join('');
+  }
+  sumItems.addEventListener('click',e=>{
+    const inc=e.target.closest('[data-sinc]'), dec=e.target.closest('[data-sdec]'), rm=e.target.closest('[data-srm]');
+    if(inc){ state.cart[+inc.dataset.sinc].qty++; }
+    else if(dec){ const k=+dec.dataset.sdec; state.cart[k].qty--; if(state.cart[k].qty<=0) state.cart.splice(k,1); }
+    else if(rm){ state.cart.splice(+rm.dataset.srm,1); }
+    saveCart(); updateUI(); renderSum();
+    if(!state.cart.length) location.reload();
+  });
+
+  document.querySelectorAll('input[name="deliv"]').forEach(r=>r.addEventListener('change',()=>{
+    deliv=document.querySelector('input[name="deliv"]:checked').value;
+    document.querySelectorAll('.deliv label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+    renderSum();
+  }));
+
+  function mark(id,bad){ document.getElementById(id).classList.toggle('err',!bad); return bad; }
+
+  document.getElementById('placeBtn').addEventListener('click',()=>{
+    if(!state.cart.length) return showToast('✗ Cart is empty — add something first');
+    let ok=true;
+    const email=document.getElementById('fEmail').value.trim();
+    ok=mark('fEmail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))&&ok;
+    ok=mark('fName',document.getElementById('fName').value.trim().length>1)&&ok;
+    ok=mark('fAddr',document.getElementById('fAddr').value.trim().length>3)&&ok;
+    ok=mark('fCity',document.getElementById('fCity').value.trim().length>1)&&ok;
+    ok=mark('fProv',document.getElementById('fProv').value!=='')&&ok;
+    ok=mark('fZip',/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(document.getElementById('fZip').value.trim()))&&ok;
+    const card=document.getElementById('fCard').value.replace(/\s/g,'');
+    ok=mark('fCard',/^\d{12,16}$/.test(card))&&ok;
+    ok=mark('fExp',/^(0[1-9]|1[0-2])\/\d{2}$/.test(document.getElementById('fExp').value.trim()))&&ok;
+    ok=mark('fCvc',/^\d{3,4}$/.test(document.getElementById('fCvc').value.trim()))&&ok;
+    if(!ok) return showToast('✗ Check the highlighted fields');
+
+    document.getElementById('orderNum').textContent='ORDER #LN-'+Math.floor(10000+Math.random()*90000);
+    document.getElementById('coMain').style.display='none';
+    document.getElementById('coDone').style.display='block';
+    state.cart=[]; saveCart(); updateUI();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* ---------- boot ---------- */
+  if(!state.cart.length){
+    document.getElementById('coMain').style.display='none';
+    document.getElementById('coEmpty').style.display='block';
+  } else {
+    renderSum();
+  }
+  updateUI();
+
+  /* ---------- reveal ---------- */
+  let io;
+  function observe(){
+    if(io) io.disconnect();
+    const els=[...document.querySelectorAll('[data-reveal]')];
+    const vh=window.innerHeight;
+    els.forEach(el=>{ if(el.getBoundingClientRect().top<vh) el.classList.add('is-visible'); });
+    io=new IntersectionObserver(en=>en.forEach(x=>{ if(x.isIntersecting||x.intersectionRatio>0){ x.target.classList.add('is-visible'); io.unobserve(x.target); } }),{threshold:.1});
+    els.forEach(el=>{ if(!el.classList.contains('is-visible')) io.observe(el); });
+  }
+  setInterval(()=>{ document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el=>{ if(el.getBoundingClientRect().top<innerHeight) el.classList.add('is-visible'); }); },500);
+  observe();
+</script>
+<script>
+  (function(){
+    var el=document.getElementById('annText');
+    if(!el) return;
+    var msgs=[
+      'FREE SHIPPING OVER $50 CAD ✦ PRINTED IN 48H',
+      'ONE OF ONE ✦ MADE AFTER YOU ORDER',
+      'RECYCLED FILAMENT ✦ ZERO WASTE PRINTING'
+    ];
+    var i=0,t;
+    setInterval(function(){
+      el.classList.add('is-fading');
+      t=setTimeout(function(){
+        i=(i+1)%msgs.length;
+        el.textContent=msgs[i];
+        el.classList.remove('is-fading');
+      },300);
+    },4000);
+  })();
+</script>
+</body>
+</html>

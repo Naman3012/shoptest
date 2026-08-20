@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Shipping, materials, returns and the recycling program — asked and answered in plain language." />
+<meta name="theme-color" content="#ffd21f" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='14' height='14' fill='%23ffd21f' stroke='%2314130f' stroke-width='3'/><rect x='16' y='16' width='14' height='14' fill='%23ff2ea6' stroke='%2314130f' stroke-width='3'/></svg>" />
+<meta property="og:title" content="LAYERNORTH® — FAQ" />
+<meta property="og:description" content="Shipping, materials, returns and the recycling program — asked and answered in plain language." />
+<meta property="og:type" content="website" />
+<title>LAYERNORTH® — FAQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f5ef;
+    --panel: #ffffff;
+    --ink: #14130f;
+    --muted: #6f6a5c;
+    --yellow: #ffd21f;
+    --pink: #ff2ea6;
+    --cyan: #31e1ff;
+    --yellow-ink: #b98a00;
+    --pink-ink: #e0208a;
+    --cyan-ink: #0aa0c9;
+    --border: 3px solid var(--ink);
+    --display: "Archivo Black", "Arial Black", sans-serif;
+    --mono: "IBM Plex Mono", "Consolas", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--mono); overflow-x: clip; }
+  ::selection { background: var(--yellow); color: #14130f; }
+  :focus-visible { outline: 3px solid var(--cyan-ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  }
+
+  [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--d,0s); }
+  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- announcement ---------- */
+  .ann { background: var(--yellow); color: #14130f; font-family: var(--display); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding: 11px 16px; }
+  .ann-inner { display: inline-flex; align-items: baseline; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .ann-text { transition: opacity .3s ease; }
+  .ann-text.is-fading { opacity: 0; }
+  .ann a { color: var(--pink-ink); text-decoration: none; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+
+  /* ---------- header ---------- */
+  header { position: sticky; top: 0; z-index: 900; background: var(--bg); border-bottom: var(--border); }
+  .header-in { display: flex; align-items: center; gap: 22px; padding: 14px 26px; max-width: 1400px; margin: 0 auto; }
+  .logo { font-family: var(--display); font-size: 1.35rem; text-transform: uppercase; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 10px; margin-right: 6px; }
+  .logo .sq { width: 18px; height: 18px; background: var(--yellow); display: inline-block; }
+  .logo .sq2 { background: var(--pink); }
+  .nav-links { display: flex; gap: 24px; list-style: none; margin-right: auto; }
+  .nav-links a { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--yellow-ink); border-color: var(--yellow); }
+  .nav-links a.on { color: var(--ink); border-color: var(--pink); }
+  .header-search { position: relative; flex: 0 1 230px; }
+  .header-search input { width: 100%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: .72rem; padding: 11px 36px 11px 14px; outline: none; transition: border-color .2s; }
+  .header-search input:focus { border-color: var(--cyan-ink); }
+  .header-search .mag { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: .68rem; color: var(--muted); pointer-events: none; }
+  .cart-btn { position: relative; border: none; background: var(--yellow); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; padding: 13px 20px; cursor: pointer; box-shadow: 4px 4px 0 var(--pink); transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+  .cart-btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--pink); }
+  .cart-count { position: absolute; top: -10px; right: -10px; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); color: var(--ink); font-size: .68rem; display: grid; place-items: center; font-weight: 600; transform: scale(0); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .cart-count.show { transform: scale(1); }
+  .cart-count.bump { animation: bump .4s; }
+  @keyframes bump { 40% { transform: scale(1.4); } }
+  .burger { display: none; border: 2px solid var(--ink); background: transparent; width: 42px; height: 42px; font-family: var(--display); font-size: 1rem; cursor: pointer; color: var(--ink); }
+  .search-mobile { display: none; border: 2px solid var(--ink); background: var(--panel); width: 42px; height: 42px; font-size: 1rem; color: var(--ink); cursor: pointer; }
+  .mobile-search { display: none; max-width: 1400px; margin: 0 auto; }
+  .mobile-search.open { display: block; padding: 0 26px 16px; }
+  .mobile-search input { width: 100%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: .72rem; padding: 12px 14px; outline: none; transition: border-color .2s; }
+  .mobile-search input:focus { border-color: var(--cyan-ink); }
+  @media (max-width: 1000px) { .search-mobile { display: block; } }
+  @media (max-width: 1000px) { .header-search { display: none; } }
+  @media (max-width: 800px) {
+    .burger { display: block; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: var(--border); flex-direction: column; gap: 0; padding: 8px 26px 18px; margin: 0; }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 11px 0; border-bottom: 1px dashed rgba(20,19,15,.2); }
+    .header-in { flex-wrap: wrap; }
+  }
+
+  /* ---------- marquee ---------- */
+  .strips { overflow: hidden; border-bottom: var(--border); background: var(--bg); }
+  .strip-track { display: inline-flex; white-space: nowrap; animation: scrollX 22s linear infinite; }
+  .strip-track span { font-family: var(--display); font-size: 1rem; text-transform: uppercase; padding: 11px 0; padding-right: 30px; letter-spacing: .06em; }
+  .strip-track .a { color: var(--yellow-ink); } .strip-track .b { color: var(--pink-ink); } .strip-track .c { color: var(--cyan-ink); }
+  @keyframes scrollX { to { transform: translateX(-50%); } }
+
+  /* ---------- page ---------- */
+  .section { max-width: 1400px; margin: 0 auto; padding: 80px 26px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 18px; }
+  .sec-label { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: 10px; }
+  .sec-label::before { content: "["; color: var(--yellow-ink); } .sec-label::after { content: "]"; color: var(--yellow-ink); }
+  .sec-title { font-family: var(--display); font-size: clamp(1.9rem, 4.2vw, 3rem); text-transform: uppercase; line-height: 1; }
+  .sec-title em { color: var(--yellow-ink); font-style: normal; }
+  .page-sub { max-width: 480px; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); line-height: 2; margin-top: 16px; }
+
+  .faq-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: start; }
+  .group { margin-bottom: 44px; }
+  .group h2 { font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: .04em; padding: 0 0 14px; border-bottom: var(--border); margin-bottom: 18px; display: flex; gap: 12px; align-items: center; }
+  .group h2 .n { font-family: var(--mono); font-size: .64rem; color: var(--pink-ink); letter-spacing: .2em; }
+
+  details { border: var(--border); background: var(--panel); margin-bottom: 10px; scroll-margin-top: 130px; }
+  details summary { list-style: none; cursor: pointer; padding: 18px 20px; font-family: var(--display); font-size: .88rem; text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: background .2s; user-select: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:hover { background: var(--bg); }
+  details summary .pfx { flex-shrink: 0; font-family: var(--mono); font-size: .6rem; letter-spacing: .18em; color: var(--yellow-ink); }
+  details summary .plus { flex-shrink: 0; font-family: var(--mono); font-size: 1rem; color: var(--cyan-ink); transition: transform .3s; }
+  details[open] summary .plus { transform: rotate(45deg); }
+  details[open] summary { background: var(--yellow); }
+  .qa-body { padding: 4px 20px 20px; font-size: .72rem; line-height: 2; color: var(--muted); }
+  .qa-body b { color: var(--ink); }
+  .qa-body a { color: var(--pink-ink); }
+  details[open] .qa-body { animation: qaIn .35s cubic-bezier(.16,1,.3,1); }
+  @keyframes qaIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .faq-tools { display: flex; gap: 14px; margin-bottom: 40px; }
+  .faq-search { position: relative; flex: 1; }
+  .faq-search input { width: 100%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 13px 46px 13px 16px; outline: none; transition: border-color .2s; }
+  .faq-search input:focus { border-color: var(--cyan-ink); }
+  .faq-search input::placeholder { color: var(--muted); }
+  .faq-search .mag { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: .8rem; color: var(--muted); pointer-events: none; }
+  .faq-count { position: absolute; right: 42px; top: 50%; transform: translateY(-50%); font-size: .6rem; letter-spacing: .16em; color: var(--ink); background: var(--cyan); padding: 4px 8px; display: none; }
+  .faq-count.show { display: inline-block; }
+  .faq-toggle { border: 2px solid var(--ink); background: var(--yellow); font-family: var(--mono); font-weight: 600; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; padding: 0 18px; cursor: pointer; box-shadow: 4px 4px 0 var(--cyan); transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+  .faq-toggle:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--cyan); }
+  @media (max-width: 640px) { .faq-tools { flex-direction: column; } .faq-toggle { padding: 13px 18px; } }
+
+  .side { position: sticky; top: 110px; border: var(--border); background: var(--panel); padding: 26px; }
+  .side .big { font-family: var(--display); font-size: 1.5rem; text-transform: uppercase; margin-bottom: 12px; }
+  .side .big .hl { color: var(--cyan-ink); }
+  .side p { font-size: .7rem; line-height: 2; color: var(--muted); margin-bottom: 20px; }
+  .side .btn { font-family: var(--mono); font-weight: 600; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 14px 20px; display: inline-block; background: var(--pink); color: #ffffff; box-shadow: 5px 5px 0 var(--yellow); transition: transform .15s, box-shadow .15s; }
+  .side .btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--yellow); }
+  .side .mail { display: block; margin-top: 14px; font-size: .68rem; color: var(--pink-ink); }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } .side { position: static; } }
+
+  /* ---------- footer ---------- */
+  footer { padding: 54px 26px 26px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 30px; max-width: 1400px; margin: 0 auto 40px; }
+  .footer-brand .logo { margin-bottom: 16px; font-size: 1.2rem; }
+  .footer-brand p { font-size: .66rem; line-height: 2; color: var(--muted); max-width: 260px; }
+  .footer-col h4 { font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: var(--yellow-ink); margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col a, .footer-col span { display: block; font-size: .7rem; color: var(--muted); text-decoration: none; padding: 3px 0; transition: color .2s, padding-left .2s; }
+  .footer-col a:hover { color: var(--pink-ink); padding-left: 8px; }
+  .pay-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .pay { border: 2px solid var(--ink); padding: 6px 10px; font-size: .54rem; letter-spacing: .14em; color: var(--ink); background: var(--panel); font-weight: 600; }
+  .socials { display: flex; gap: 10px; margin-top: 18px; }
+  .socials a { border: 2px solid var(--ink); padding: 8px 12px; font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; background: var(--panel); }
+  .socials a:hover { background: var(--pink); color: #ffffff; }
+  /* ---------- footer band & watermark ---------- */
+  .foot-strips { overflow: hidden; background: var(--ink); border-top: var(--border); border-bottom: var(--border); }
+  .foot-strips .strip-track span { color: var(--yellow); font-size: .8rem; padding: 12px 0; padding-right: 28px; letter-spacing: .08em; }
+  .foot-strips .strip-track .b { color: var(--pink); }
+  .foot-strips .strip-track .c { color: var(--cyan); }
+  .footer-big { font-family: var(--display); font-size: clamp(2rem, 9vw, 8.5rem); text-transform: uppercase; text-align: center; line-height: .85; letter-spacing: .02em; color: var(--yellow-ink); text-shadow: 6px 6px 0 var(--pink); user-select: none; white-space: nowrap; margin: 36px 0 44px; }
+  .brand-stamp { display: inline-block; background: var(--yellow); border: 2px solid var(--ink); color: #14130f; font-family: var(--display); font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; padding: 7px 11px; transform: rotate(-2deg); margin-top: 16px; box-shadow: 3px 3px 0 var(--pink); }
+  .footer-bottom { max-width: 1400px; margin: 30px auto 0; padding-top: 18px; border-top: 3px solid var(--ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .footer-bottom a { color: var(--muted); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--pink-ink); }
+  @media (max-width: 1100px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- drawer / overlay / toast ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(20, 19, 15, 0.45); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 94vw); background: var(--panel); border-left: 3px solid var(--ink); z-index: 1100; transform: translateX(105%); transition: transform .45s cubic-bezier(.16,1,.3,1); display: flex; flex-direction: column; }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 3px solid var(--ink); }
+  .drawer-title { font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: .04em; }
+  .drawer-title span { color: var(--yellow-ink); }
+  .drawer-close { border: 3px solid var(--ink); background: transparent; color: var(--ink); width: 36px; height: 36px; font-size: 1rem; cursor: pointer; transition: background .2s, color .2s; }
+  .drawer-close:hover { background: var(--pink); border-color: var(--pink); color: #ffffff; }
+  .drawer-items { flex: 1; overflow-y: auto; padding: 8px 22px; }
+  .d-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 2px dashed rgba(20, 19, 15, 0.15); }
+  .d-thumb { width: 62px; height: 62px; border: 2px solid var(--ink); background: var(--bg); display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+  .d-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .d-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .d-name { font-family: var(--display); font-size: .88rem; text-transform: uppercase; letter-spacing: .03em; }
+  .d-meta { font-size: .56rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .d-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .d-qty { display: flex; align-items: center; gap: 10px; }
+  .d-qty button { width: 25px; height: 25px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; font-family: var(--mono); font-size: .8rem; line-height: 1; transition: background .2s; }
+  .d-qty button:hover { background: var(--cyan); color: #14130f; border-color: var(--cyan); }
+  .d-qty span { font-size: .8rem; min-width: 18px; text-align: center; }
+  .d-price { font-family: var(--display); font-size: 1rem; }
+  .d-remove { border: none; background: none; font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-ink); cursor: pointer; text-decoration: underline; align-self: flex-start; }
+  .drawer-empty { padding: 60px 20px; text-align: center; color: var(--muted); font-size: .76rem; line-height: 2; }
+  .drawer-empty .big { font-family: var(--display); font-size: 1.3rem; color: var(--ink); text-transform: uppercase; }
+  .drawer-foot { border-top: 3px solid var(--ink); padding: 20px 22px; }
+  .subtotal { display: flex; justify-content: space-between; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  .subtotal b { font-family: var(--display); font-size: 1.25rem; letter-spacing: .02em; }
+  .checkout-btn { width: 100%; background: var(--yellow); border: 3px solid var(--ink); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; padding: 16px; cursor: pointer; transition: background .2s; text-align: center; text-decoration: none; display: block; }
+  .checkout-btn:hover { background: var(--pink); color: #ffffff; }
+  .ship-note { margin-top: 10px; font-size: .54rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .toast { position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto 24px; width: fit-content; max-width: calc(100vw - 32px); text-align: center; background: var(--yellow); color: #14130f; font-family: var(--mono); font-weight: 600; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; padding: 14px 24px; z-index: 2000; transition: transform .5s cubic-bezier(.34,1.56,.64,1); box-shadow: 5px 5px 0 var(--pink); }
+  .toast:not(.show) { transform: translateY(200%); }
+  .toast.show { transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="ann" role="region" aria-label="Announcements">
+  <div class="ann-inner">
+    <span class="ann-text" id="annText" aria-live="polite">FREE SHIPPING OVER $50 CAD ✦ PRINTED IN 48H</span>
+    <a href="shop.html">SHOP NOW →</a>
+  </div>
+</div>
+
+<header>
+  <div class="header-in">
+    <button class="burger" id="burger" aria-label="Menu">≡</button>
+    <a class="logo" href="index4-light.html"><span class="sq"></span><span class="sq sq2"></span> LAYERNORTH</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="index4-light.html#best">Best sellers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="on" href="faq.html">Support</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="header-search">
+      <input type="search" id="searchInput" placeholder="Search products…" />
+      <span class="mag">⌕</span>
+    </div>
+    <button class="search-mobile" id="searchMobile" aria-label="Search">⌕</button>
+    <button class="cart-btn" id="cartBtn">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+  <div class="mobile-search" id="mobileSearchRow">
+    <input type="search" id="mobileSearchInput" placeholder="Search products…" />
+  </div>
+</header>
+
+<div class="strips" aria-hidden="true">
+  <div class="strip-track">
+    <span class="a">ASKED & ANSWERED ✦</span><span class="b">NO DUMB QUESTIONS ✦</span><span class="c">ZERO WASTE ✦</span>
+    <span class="a">ASKED & ANSWERED ✦</span><span class="b">NO DUMB QUESTIONS ✦</span><span class="c">ZERO WASTE ✦</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="sec-head">
+    <div>
+      <p class="sec-label" data-reveal>Support</p>
+      <h1 class="sec-title" data-reveal style="--d:.1s">Asked & <em>answered</em></h1>
+      <p class="page-sub" data-reveal style="--d:.15s">The 90% you don't need to email us about.</p>
+    </div>
+  </div>
+
+  <div class="faq-tools" data-reveal style="--d:.18s">
+    <div class="faq-search">
+      <input type="search" id="faqSearch" placeholder="Search 10 questions…" aria-label="Search FAQ" />
+      <span class="mag">⌕</span>
+      <span class="faq-count" id="faqCount"></span>
+    </div>
+    <button class="faq-toggle" id="faqToggle">EXPAND ALL</button>
+  </div>
+
+  <div class="faq-grid">
+    <div data-reveal style="--d:.2s">
+      <div class="group">
+        <h2><span class="n">01</span> Ordering & shipping</h2>
+        <details id="q1">
+          <summary><span class="pfx">Q1</span> How fast is it really?<span class="plus">✦</span></summary>
+          <div class="qa-body">Order before 15:00 Monday–Saturday and it <b>prints within 48 hours</b>. Standard delivery takes 5–7 days after that; express takes 2–3. The 48h promise is about the machine, not the courier.</div>
+        </details>
+        <details id="q2">
+          <summary><span class="pfx">Q2</span> How much is shipping to Canada?<span class="plus">✦</span></summary>
+          <div class="qa-body"><b>Free on orders over $50 CAD.</b> Under that, standard is a flat <b>$8</b>. Express is a flat <b>$18</b> on any order. Prices are checked at checkout, always before you pay.</div>
+        </details>
+        <details id="q3">
+          <summary><span class="pfx">Q3</span> Do you ship outside Canada?<span class="plus">✦</span></summary>
+          <div class="qa-body">Yes — printed in Berlin and shipped worldwide. International rates are calculated at checkout. Duties and taxes outside Canada are your responsibility, sorry, tax people.</div>
+        </details>
+        <details id="q4">
+          <summary><span class="pfx">Q4</span> Can I track my order?<span class="plus">✦</span></summary>
+          <div class="qa-body">Every order gets a tracking link by email the moment it leaves the lab. If you don't see one after 48h, check spam, then <a href="contact.html">contact us</a>.</div>
+        </details>
+      </div>
+
+      <div class="group">
+        <h2><span class="n">02</span> Materials & quality</h2>
+        <details id="q5">
+          <summary><span class="pfx">Q5</span> What are these things made of?<span class="plus">✦</span></summary>
+          <div class="qa-body"><b>PLA+</b> for everyday objects, <b>PETG</b> for the gear that takes a beating, <b>TPU</b> where you want grip, <b>wood-fill</b> where you want warmth, and <b>MDF/PVC</b> for the flat wall stuff. Every product page lists its material.</div>
+        </details>
+        <details id="q6">
+          <summary><span class="pfx">Q6</span> Is it food safe?<span class="plus">✦</span></summary>
+          <div class="qa-body">3D-printed parts have micro-layer lines where bacteria hide. We print items like mugs and organizers for style, not as certified food-contact products — use them for dry snacks at your own discretion.</div>
+        </details>
+        <details id="q7">
+          <summary><span class="pfx">Q7</span> How do I clean and care for it?<span class="plus">✦</span></summary>
+          <div class="qa-body">Warm water and mild soap for PLA+/PETG. No dishwasher, no alcohol cleaners, no leaving it on a hot radiator. MDF planks wipe clean with a dry cloth. That's it — these objects live long and boring lives.</div>
+        </details>
+        <details id="q8">
+          <summary><span class="pfx">Q8</span> Will it break?<span class="plus">✦</span></summary>
+          <div class="qa-body">Everything is printed at <b>0.16mm layers</b> with tuned infill for its job. Drop a pen holder, fine. Drive over your SD case, please don't. Everything carries a <b>1-year warranty</b> — if it fails on its own, we print a replacement, free.</div>
+        </details>
+      </div>
+
+      <div class="group">
+        <h2><span class="n">03</span> Returns & warranty</h2>
+        <details id="q9">
+          <summary><span class="pfx">Q9</span> What if it's wrong or broken?<span class="plus">✦</span></summary>
+          <div class="qa-body">Broken on arrival: photo it, email us, <b>replacement printed free</b>. Wrong item on our side: same deal. Wrong item because of a mix-up on yours: well, we're generous — email us anyway.</div>
+        </details>
+        <details id="q10">
+          <summary><span class="pfx">Q10</span> Returns & the recycling program?<span class="plus">✦</span></summary>
+          <div class="qa-body">You have <b>30 days</b> if you just don't like it. And when a LAYERNORTH object has lived its life, send it back — we grind it into filament and <b>it gets printed again</b>. <b>&lt;2% waste</b> is the current lab number, and it only goes down.</div>
+        </details>
+      </div>
+    </div>
+
+    <div class="side" data-reveal style="--d:.25s">
+      <div class="big">Still<br/><span class="hl">stuck?</span></div>
+      <p>A human reads everything within 24 hours. Orders, prints, rants, pigeon sightings.</p>
+      <a class="btn" href="contact.html">CONTACT US →</a>
+      <a class="mail" href="mailto:yo@layernorth.obj">yo@layernorth.obj</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-strips" aria-hidden="true">
+    <div class="strip-track">
+      <span class="a">ONE OF ONE ✦</span><span class="b">PRINTED ON DEMAND ✦</span><span class="c">RECYCLED FILAMENT ✦</span><span class="a">1 YEAR WARRANTY ✦</span>
+      <span class="a">ONE OF ONE ✦</span><span class="b">PRINTED ON DEMAND ✦</span><span class="c">RECYCLED FILAMENT ✦</span><span class="a">1 YEAR WARRANTY ✦</span>
+    </div>
+  </div>
+  <div class="footer-big" aria-hidden="true">LAYERNORTH®</div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index4-light.html"><span class="sq"></span><span class="sq sq2"></span> LAYERNORTH</a>
+      <p>One-of-one 3D printed objects from Berlin. Made after you order, from recycled filament, shipped worldwide.</p>
+      <span class="brand-stamp">EST. 2021 · BERLIN</span>
+      <div class="pay-row">
+        <span class="pay">VISA</span><span class="pay">MC</span><span class="pay">AMEX</span><span class="pay">PAYPAL</span><span class="pay">SHOP PAY</span>
+      </div>
+      <div class="socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">All prints</a></li>
+        <li><a href="index4-light.html#best">Best sellers</a></li>
+        <li><a href="index4-light.html#cats">Categories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Lab</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#manifesto">Manifesto</a></li>
+        <li><a href="index4-light.html#specs">Print specs</a></li>
+        <li><a href="index4-light.html#why">Why us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="faq.html#q2">Shipping & returns</a></li>
+        <li><a href="faq.html#q10">Recycling program</a></li>
+        <li><a href="contact.html">Track an order</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:yo@layernorth.obj">yo@layernorth.obj</a></li>
+        <li><a href="tel:+4930111222">+49 30 111 222</a></li>
+        <li><span>Kreuzberg, Berlin</span></li>
+        <li><span>Mon–Sat · 10–18 CET</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LAYERNORTH · <a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a></span>
+    <span>FDM · 0.16mm · NO BULLSHIT</span>
+    <span><a href="#">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 class="drawer-title">CART <span>(<span id="drawerCount">0</span>)</span></h3>
+    <button class="drawer-close" id="closeCart">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+    <a class="checkout-btn" href="checkout.html">CHECKOUT →</a>
+    <p class="ship-note">Free shipping over $50 CAD · printed in 48h</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+  function loadCart(){
+    try{
+      const raw=JSON.parse(localStorage.getItem('pw_cart2l'));
+      if(!raw) return [];
+      const norm=i=>({...i,qty:Math.max(1,Math.floor(+i.qty)||1)});
+      if(Array.isArray(raw)) return raw.filter(i=>i&&Number.isFinite(+i.qty)&&+i.qty>0).map(norm);
+      return Object.entries(raw).map(([id,q])=>({id:+id,qty:q})).filter(i=>Number.isFinite(+i.qty)&&+i.qty>0).map(norm);
+    }catch{ return []; }
+  }
+  function saveCart(){ localStorage.setItem('pw_cart2l', JSON.stringify(state.cart)); }
+  const state={cart:loadCart().filter(i=>typeof i.id==='number'&&PRODUCTS.some(p=>p.id===i.id))};
+  const findP=id=>PRODUCTS.find(p=>p.id===id);
+  const iName=i=>typeof i.id==='number'?((findP(i.id)||{}).name||'Item'):i.name;
+  const iImg=i=>typeof i.id==='number'?((findP(i.id)||{}).img||''):i.img;
+  const iPrice=i=>typeof i.id==='number'?((findP(i.id)||{}).price||0):(i.price||0);
+  const iCode=i=>typeof i.id==='number'?((findP(i.id)||{}).code||''):(i.code||'');
+  const iOpts=i=>i.opts||'';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const total=()=>state.cart.reduce((s,i)=>s+iPrice(i)*i.qty,0);
+  const count=()=>state.cart.reduce((a,i)=>a+i.qty,0);
+
+  const cartBtn=document.getElementById('cartBtn'), cartCount=document.getElementById('cartCount'),
+        drawer=document.getElementById('drawer'), overlay=document.getElementById('overlay'),
+        drawerItems=document.getElementById('drawerItems'), subtotalEl=document.getElementById('subtotal'),
+        drawerCount=document.getElementById('drawerCount');
+  function updateUI(){
+    const c=count();
+    cartCount.textContent=c; cartCount.classList.toggle('show',c>0);
+    drawerCount.textContent=c; subtotalEl.textContent='$'+total().toFixed(2);
+    saveCart(); renderDrawer();
+  }
+  function renderDrawer(){
+    if(!state.cart.length){ drawerItems.innerHTML='<div class="drawer-empty"><p class="big">EMPTY</p><p>Nothing in here yet.<br/>One click away from something cool.</p></div>'; return; }
+    drawerItems.innerHTML=state.cart.map((i,idx)=>`
+      <div class="d-item">
+        <div class="d-thumb"><img src="${iImg(i)}" alt=""></div>
+        <div class="d-info">
+          <span class="d-name">${esc(iName(i))}</span><span class="d-meta">${esc(iCode(i))}${iOpts(i)?' · '+esc(iOpts(i)):''}</span>
+          <div class="d-bottom">
+            <div class="d-qty"><button data-dec="${idx}">−</button><span>${i.qty}</span><button data-inc="${idx}">+</button></div>
+            <span class="d-price">$${(iPrice(i)*i.qty).toFixed(2)}</span>
+          </div>
+          <button class="d-remove" data-remove="${idx}">Remove</button>
+        </div></div>`).join('');
+  }
+  drawerItems.addEventListener('click',e=>{
+    const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]'), rm=e.target.closest('[data-remove]');
+    if(inc){ state.cart[+inc.dataset.inc].qty++; updateUI(); }
+    else if(dec){ const k=+dec.dataset.dec; state.cart[k].qty--; if(state.cart[k].qty<=0) state.cart.splice(k,1); updateUI(); }
+    else if(rm){ state.cart.splice(+rm.dataset.remove,1); updateUI(); }
+  });
+  cartBtn.addEventListener('click',()=>{ drawer.classList.add('open'); overlay.classList.add('open'); });
+  document.getElementById('closeCart').addEventListener('click',()=>{ drawer.classList.remove('open'); overlay.classList.remove('open'); });
+  overlay.addEventListener('click',()=>{ drawer.classList.remove('open'); overlay.classList.remove('open'); });
+
+  /* ---------- header search ---------- */
+  document.getElementById('searchInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter' && e.target.value.trim()){
+      location.href='shop.html?q='+encodeURIComponent(e.target.value.trim());
+    }
+  });
+  document.getElementById('searchMobile').addEventListener('click',()=>{
+    const row=document.getElementById('mobileSearchRow');
+    const open=row.classList.toggle('open');
+    if(open) document.getElementById('mobileSearchInput').focus();
+  });
+  document.getElementById('mobileSearchInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter' && e.target.value.trim()){
+      location.href='shop.html?q='+encodeURIComponent(e.target.value.trim());
+    }
+  });
+
+  /* ---------- accordion ---------- */
+  document.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{
+    document.querySelectorAll('details').forEach(o=>{ if(o!==d) o.removeAttribute('open'); });
+  }));
+
+  /* ---------- mobile nav ---------- */
+  const navLinks=document.getElementById('navLinks');
+  document.getElementById('burger').addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  /* ---------- reveal ---------- */
+  let io;
+  function observe(){
+    if(io) io.disconnect();
+    const els=[...document.querySelectorAll('[data-reveal]')];
+    const vh=window.innerHeight;
+    els.forEach(el=>{ if(el.getBoundingClientRect().top<vh) el.classList.add('is-visible'); });
+    io=new IntersectionObserver(en=>en.forEach(x=>{ if(x.isIntersecting||x.intersectionRatio>0){ x.target.classList.add('is-visible'); io.unobserve(x.target); } }),{threshold:.1});
+    els.forEach(el=>{ if(!el.classList.contains('is-visible')) io.observe(el); });
+  }
+  setInterval(()=>{ document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el=>{ if(el.getBoundingClientRect().top<innerHeight) el.classList.add('is-visible'); }); },500);
+  updateUI(); observe();
+</script>
+<script>
+  /* ---------- faq tools ---------- */
+  const faqSearch=document.getElementById('faqSearch'), faqCount=document.getElementById('faqCount');
+  faqSearch.addEventListener('input',()=>{
+    const q=faqSearch.value.trim().toLowerCase();
+    let m=0;
+    document.querySelectorAll('.group').forEach(g=>{
+      let gm=0;
+      g.querySelectorAll('details').forEach(d=>{
+        const hit=!q||d.textContent.toLowerCase().indexOf(q)>-1;
+        d.style.display=hit?'':'none';
+        if(hit) gm++;
+      });
+      g.style.display=gm?'':'none';
+      m+=gm;
+    });
+    faqCount.textContent=m+' OF 10 MATCH';
+    faqCount.classList.toggle('show',!!q);
+  });
+  const faqToggle=document.getElementById('faqToggle');
+  faqToggle.addEventListener('click',()=>{
+    const ds=[...document.querySelectorAll('details')];
+    const allOpen=ds.every(d=>d.open);
+    ds.forEach(d=>{ if(allOpen) d.removeAttribute('open'); else d.setAttribute('open',''); });
+    faqToggle.textContent=allOpen?'EXPAND ALL':'COLLAPSE ALL';
+  });
+  function openHash(){
+    const h=location.hash;
+    if(!h||!document.querySelector(h)) return;
+    document.querySelectorAll('details').forEach(d=>d.removeAttribute('open'));
+    document.querySelector(h).setAttribute('open','');
+  }
+  openHash();
+  window.addEventListener('hashchange',openHash);
+</script>
+<script>
+  (function(){
+    var el=document.getElementById('annText');
+    if(!el) return;
+    var msgs=[
+      'FREE SHIPPING OVER $50 CAD ✦ PRINTED IN 48H',
+      'ONE OF ONE ✦ MADE AFTER YOU ORDER',
+      'RECYCLED FILAMENT ✦ ZERO WASTE PRINTING'
+    ];
+    var i=0,t;
+    setInterval(function(){
+      el.classList.add('is-fading');
+      t=setTimeout(function(){
+        i=(i+1)%msgs.length;
+        el.textContent=msgs[i];
+        el.classList.remove('is-fading');
+      },300);
+    },4000);
+  })();
+</script>
+</body>
+</html>
